@@ -2,7 +2,7 @@
 import { site } from '../lib/site';
 
 interface Props {
-  /** Include location (the Contact page). */
+  /** Include location and shift availability (the Contact page). */
   full?: boolean;
 }
 const { full = false } = Astro.props;
@@ -10,7 +10,8 @@ const { full = false } = Astro.props;
 <ul class="contact">
   <li><span class="contact__label">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
   <li><span class="contact__label">GitHub</span><a href={site.github.url}>github.com/{site.github.handle}</a></li>
-  {full && <li><span class="contact__label">Location</span><span>{site.location} · {site.work}</span></li>}
+  <li><span class="contact__label">LinkedIn</span><a href={site.linkedin.url}>linkedin.com/in/{site.linkedin.handle}</a></li>
+  {full && <li><span class="contact__label">Location</span><span>{site.location} · {site.citizenship} · {site.work}</span></li>}
 </ul>
 
 <style>

@@ -6,13 +6,23 @@ const all = JSON.stringify(resume);
 
 describe('resume content', () => {
   it('fills every fact token', () => {
-    expect(all).not.toMatch(/\{[a-zA-Z]+\}/);
+    expect(all).not.toMatch(/\{[a-zA-Z0-9]+\}/);
   });
 
-  it('leads Experience with Preflight and links it', () => {
-    const preflight = resume.experience[0];
-    expect(preflight.org).toBe('Preflight, open-source AI job-application agent');
-    expect(preflight?.link?.href).toBe('https://github.com/Blakells/preflight');
+  it('lists ComputeDesk, Preflight, TrackAttack, and Independent Investor with clean links', () => {
+    expect(resume.experience.map((e) => e.link?.href ?? e.org)).toEqual([
+      'https://computedesk.dev',
+      'https://github.com/Blakells/preflight',
+      'https://trackattack.us',
+      'Self-Employed',
+    ]);
+    // Never link private GitHub repositories for ComputeDesk or TrackAttack.
+    expect(all).not.toContain('github.com/Blakells/compute-memory-dashboard');
+    expect(all).not.toContain('github.com/Blakells/trackattack');
+  });
+
+  it('omits Umbreonics completely', () => {
+    expect(all.toLowerCase()).not.toContain('umbreonics');
   });
 
   it('names the upstream project only with its credit', () => {
@@ -27,7 +37,7 @@ describe('resume content', () => {
       org: 'Thomas Edison State University',
       dates: 'Expected March 2027',
     });
-    expect(all).not.toMatch(/\d+ ?%/);
+    expect(JSON.stringify(resume.education)).not.toMatch(/\d+ ?%/);
   });
 
   it('has no figures about finances and leaves out the brake-fade story', () => {
@@ -35,16 +45,8 @@ describe('resume content', () => {
     expect(all.toLowerCase()).not.toContain('brake fade');
   });
 
-  it('lists Umbreonics as a founder role and describes the GPU platform as in progress', () => {
-    const umbreonics = resume.experience[1];
-    expect(umbreonics).toMatchObject({ title: 'Founder', dates: 'October 2026 – Present' });
-    expect(umbreonics?.link?.href).toBe('https://umbreonics.com');
-    expect(all).toContain('Designing and building the platform');
-    expect(all).not.toContain('Built a local inference server');
-  });
-
-  it('links the portfolio site and both games', () => {
-    const shipped = resume.projectNotes.flatMap((note) => note.items.map((item) => item.label));
-    expect(shipped).toEqual(['blakells.dev', 'Tidewood Isle', 'Lantern Hollow']);
+  it('links HTB-notes, the portfolio site, and both browser experiments', () => {
+    const linked = resume.projectNotes.flatMap((note) => note.items.map((item) => item.label));
+    expect(linked).toEqual(['github.com/Blakells/HTB-notes', 'blakells.dev', 'Lantern Hollow', 'Tidewood Isle']);
   });
 });

@@ -5,6 +5,7 @@ import ContactStrip from '../../src/components/ContactStrip.astro';
 import FactList from '../../src/components/FactList.astro';
 import PostRow from '../../src/components/PostRow.astro';
 import ProjectCard from '../../src/components/ProjectCard.astro';
+import ResumeEntry from '../../src/components/ResumeEntry.astro';
 
 let container: AstroContainer;
 beforeAll(async () => {
@@ -13,15 +14,15 @@ beforeAll(async () => {
 
 describe('ProjectCard', () => {
   const props = {
-    channel: '01', label: 'Open-source agent', title: 'Preflight', href: '/work/preflight/',
-    summary: 'An AI agent that fills job applications.', tags: ['Python', 'Claude Code'], stat: '805 tests',
+    channel: '01', label: 'Security-first automation', title: 'Preflight', href: '/work/preflight/',
+    summary: 'An open-source Python automation pipeline.', tags: ['Python', 'Playwright'], stat: '805 tests',
   };
 
   it('links the title to the project page and lists tags and the stat', async () => {
     const html = await container.renderToString(ProjectCard, { props });
     expect(html).toContain('CH·01');
     expect(html).toMatch(/<h3[^>]*><a href="\/work\/preflight\/"[^>]*>Preflight<\/a><\/h3>/);
-    expect(html).toMatch(/<li[^>]*>Claude Code<\/li>/);
+    expect(html).toMatch(/<li[^>]*>Playwright<\/li>/);
     expect(html).toContain('805 tests');
   });
 
@@ -81,10 +82,11 @@ describe('PostRow', () => {
 });
 
 describe('ContactStrip', () => {
-  it('shows email and GitHub by default', async () => {
+  it('shows email, GitHub, and LinkedIn by default', async () => {
     const html = await container.renderToString(ContactStrip);
     expect(html).toContain('href="mailto:blake@blakells.dev"');
     expect(html).toContain('github.com/Blakells');
+    expect(html).toContain('linkedin.com/in/blakells');
     expect(html).not.toContain('tel:');
   });
 
@@ -92,5 +94,24 @@ describe('ContactStrip', () => {
     const html = await container.renderToString(ContactStrip, { props: { full: true } });
     expect(html).toContain('Florence, SC');
     expect(html).not.toContain('tel:');
+  });
+});
+
+describe('ResumeEntry', () => {
+  it('separates role title in h3 from organization and place for clean ATS parsing', async () => {
+    const html = await container.renderToString(ResumeEntry, {
+      props: {
+        entry: {
+          title: 'Independent Investor',
+          org: 'Self-Employed',
+          place: 'Florence, SC',
+          dates: '2017 – Present',
+          bullets: ['Managed a personal portfolio.'],
+        },
+      },
+    });
+    expect(html).toMatch(/<h3[^>]*>Independent Investor<\/h3>/);
+    expect(html).toContain('Self-Employed · Florence, SC');
+    expect(html).not.toMatch(/<h3[^>]*>[^<]*Self-Employed/);
   });
 });

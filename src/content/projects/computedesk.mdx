@@ -1,0 +1,77 @@
+---
+title: ComputeDesk
+label: Production web app
+summary: A source-first AI infrastructure terminal tracking 11 live GPU, memory, and benchmark feeds, deployed behind Cloudflare Tunnel with zero open inbound ports.
+description: "ComputeDesk, a live AI infrastructure terminal built with Python stdlib, SQLite WAL, SSE, Docker, and Cloudflare Tunnel: 11 live feeds, 320 Hugging Face models, and defense-in-depth hardening."
+order: 1
+year: 2026
+tier: featured
+tags: [Python, SQLite WAL, Docker, Cloudflare Tunnel, Security]
+live: https://computedesk.dev
+stat: "{computedeskFeeds} live feeds · 243k+ ticks · {computedeskUnitTests} unit tests + {computedeskE2eSuites} E2E suites"
+---
+import Button from '../../components/Button.astro';
+import HonestNote from '../../components/HonestNote.astro';
+import LayerTable from '../../components/LayerTable.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+
+<p><Button href="https://computedesk.dev">Open computedesk.dev</Button></p>
+
+## The problem
+
+AI compute pricing dashboards routinely mix incompatible sources — listed rate cards, standardized indices,
+spot marketplace medians, and editorial forecasts — into one opaque number. ComputeDesk enforces a strict
+source-first contract: reported actuals, live market prints, company guidance, and transparent user-input
+calculators, with zero house forecasts or buy-versus-rent recommendations. Even the browser end-to-end test
+suite asserts that zero opinionated UI elements exist.
+
+## Architecture
+
+The stack is intentionally lean: Python 3.12 stdlib (`ThreadingHTTPServer`, `sqlite3`, `unittest`, `urllib`)
+with two Python runtime dependencies (`requests`, `beautifulsoup4`), and a zero-build native ES modules
+frontend with custom interactive SVG charts and zero third-party runtime scripts.
+
+<PipelineDiagram stages={[
+  { name: 'collect', line: 'Decoupled collector_worker.py polls 11 live feeds with thread-local session pools and backoff on HTTP 429/503.' },
+  { name: 'store', line: 'Writes time-series ticks (243k+ collected) into shared SQLite WAL and bumps db_version on change.' },
+  { name: 'rollup', line: 'Computes daily OHLC, median, and sample counts and archives to CSV before 30-day tick pruning.' },
+  { name: 'catalog', line: 'Parses Hugging Face config.json across 320 open-weight models for exact KV-cache and MoE decode sizing.' },
+  { name: 'stream', line: 'Stateless api_server.py serves REST, OpenAPI 3.1, and reactive SSE to a zero-build native ES modules UI.' },
+  { name: 'benchmark', line: 'Stdlib bench.py CLI measures real TTFT, decode tok/s, and nvidia-smi power against local OpenAI-compatible servers.' },
+]} />
+
+Live collectors poll 11 independent sources — GPU Economy, United Compute (~60 clouds), RunPod GraphQL,
+Silicon Data, Vast.ai, Yahoo Finance (21 tickers), TrendForce DDR5 spot, Google News RSS, Hugging Face and
+OpenRouter model releases, SemiAnalysis InferenceX benchmarks, and consumer card sales. Static research
+snapshots (118 sourced datapoints across 80 cited sources) are kept strictly separate from live tables so
+stale feeds surface explicit `PARTIAL/DELAYED` provenance badges instead of silent fallbacks.
+
+## Security hardening and deployment
+
+ComputeDesk runs in production at `computedesk.dev` using Docker and Cloudflare Tunnel. Public visitors
+browse in read-only mode while every mutation, alert webhook, and administrative API path is gated behind
+layered controls.
+
+<LayerTable caption="ComputeDesk security controls" layers={[
+  { layer: 'Zero inbound ports', where: 'docker-compose.yml, DEPLOY.md', prevents: 'Direct internet exposure of the host: traffic enters exclusively over an outbound-initiated Cloudflare Tunnel.' },
+  { layer: 'Timing-safe API auth', where: 'api_server.py', prevents: 'Unauthorized writes or admin access: mutations, alert rules, and versioned API endpoints require CMT_API_KEY checked via hmac.compare_digest.' },
+  { layer: 'Rate limits & SSE caps', where: 'api_server.py', prevents: 'Resource exhaustion: 4-bucket per-IP sliding-window limits (hf_quants, export, mutate, api) plus 200 global / 6 per-IP SSE stream caps.' },
+  { layer: 'SSRF egress guard', where: 'api_server.py', prevents: 'Server-side request forgery on alert webhooks: resolves DNS before connecting and blocks RFC 1918 private, loopback, link-local, metadata IPs, and HTTP redirects.' },
+  { layer: 'Proxy-aware IP trust', where: 'api_server.py', prevents: 'Rate-limit spoofing: trusts CF-Connecting-IP and X-Forwarded-For headers only when requests arrive from private or loopback proxy peers.' },
+  { layer: 'Strict HTTP headers', where: 'api_server.py', prevents: 'XSS and clickjacking: strict Content-Security-Policy with zero third-party runtime scripts, X-Frame-Options: DENY, nosniff, and Referrer-Policy.' },
+]} />
+
+## Verification and CI
+
+The backend and scrapers are verified by 58 offline unit tests (`evidence/test_unit.py`, including offline
+HTML scraper fixtures) that pass in under two seconds. Four Playwright browser E2E suites verify desktop
+through 430px mobile viewports, zero console errors, zero horizontal overflow, live SSE updates, and the
+zero-opinion UI contract. GitHub Actions CI runs `py_compile`, `bash -n`, `node --check` on ES modules, and
+the full unit test suite on every push.
+
+<HonestNote>
+
+- The source repository is private. The live production deployment at [computedesk.dev](https://computedesk.dev) and its read-only health and OpenAPI endpoints are publicly inspectable.
+- Live collector counts reflect verified production telemetry; static research snapshots carry explicit publication dates rather than synthetic freshness timestamps.
+
+</HonestNote>

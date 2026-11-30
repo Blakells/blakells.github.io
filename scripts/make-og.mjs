@@ -17,7 +17,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
   .label b { color: #ff5b1f; font-weight: 500; }
   svg { width: 100%; height: 110px; margin: 28px 0 36px; }
   h1 { margin: 0; font-size: 92px; letter-spacing: -.02em; color: #f5f3ee; font-weight: 650; }
-  .role { margin-top: 18px; font: 500 26px ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: #ff5b1f; }
+  .role { margin-top: 18px; font: 500 22px ui-monospace, Menlo, monospace; letter-spacing: .10em; text-transform: uppercase; color: #ff5b1f; }
   .url { margin-top: 40px; font: 500 24px ui-monospace, Menlo, monospace; }
 </style></head><body>
   <div class="label"><b>CH·00</b> / Portfolio</div>

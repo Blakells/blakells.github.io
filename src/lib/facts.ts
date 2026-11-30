@@ -3,11 +3,22 @@ import { site } from './site';
 const FACTS: Record<string, string> = {
   preflightTests: String(site.preflight.tests),
   preflightCi: site.preflight.ci,
-  inferenceServer: site.inferenceServer,
+  certName: site.cert.name,
+  certEarned: site.cert.earned,
+  degreeName: site.degree.name,
+  degreeSchool: site.degree.school,
   degreeStatus: site.degree.status,
+  computedeskFeeds: String(site.computedesk.feeds),
+  computedeskModels: String(site.computedesk.models),
+  computedeskUnitTests: String(site.computedesk.unitTests),
+  computedeskE2eSuites: String(site.computedesk.e2eSuites),
+  trackattackCircuits: String(site.trackattack.circuits),
+  trackattackStates: String(site.trackattack.states),
+  trackattackRecords: String(site.trackattack.records),
+  trackattackOrganizers: String(site.trackattack.organizers),
 };
 
-const TOKEN = /\{([a-zA-Z]+)\}/g;
+const TOKEN = /\{([a-zA-Z][a-zA-Z0-9]*)\}/g;
 
 /** Replace {token} placeholders with facts from site.yaml. Unknown camelCase tokens throw. */
 export function fillFacts(text: string): string {

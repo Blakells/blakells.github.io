@@ -4,8 +4,16 @@ export type Project = CollectionEntry<'projects'>;
 export type EarlierProject = CollectionEntry<'earlier'>;
 export type Post = CollectionEntry<'posts'>;
 
-export async function featuredProjects(): Promise<Project[]> {
+export async function allProjects(): Promise<Project[]> {
   return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+}
+
+export async function featuredProjects(): Promise<Project[]> {
+  return (await allProjects()).filter((p) => p.data.tier === 'featured');
+}
+
+export async function experimentProjects(): Promise<Project[]> {
+  return (await allProjects()).filter((p) => p.data.tier === 'experiment');
 }
 
 export async function earlierWork(): Promise<EarlierProject[]> {

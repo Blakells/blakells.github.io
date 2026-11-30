@@ -1,7 +1,7 @@
 # Facts used on more than one page. Change a fact here and every page follows.
 name: Blake Bailey
-role: Automation & AI agent engineer
-tagline: I build AI agents that do real work safely, and the tests that prove it.
+role: Cybersecurity, Linux & Security-First Automation
+tagline: CompTIA Security+ certified. I build, harden, and test Linux-first services and automation.
 url: https://blakells.dev
 email: blake@blakells.dev
 github:
@@ -12,13 +12,27 @@ linkedin:
   url: https://www.linkedin.com/in/blakells/
 location: Florence, SC
 citizenship: US citizen
-work: Open to remote roles in the US, and on-site or hybrid near Florence
-inferenceServer: Building a local inference server (4× NVIDIA RTX PRO 6000 Blackwell)
+work: Open to remote roles in the US, and hybrid or on-site near Florence · any shift / 24×7
+cert:
+  name: CompTIA Security+
+  earned: November 2026
 degree:
-  name: Bachelor's degree
+  name: B.A. in Liberal Studies
   school: Thomas Edison State University
   status: Expected March 2027
 preflight:
   repo: https://github.com/Blakells/preflight
   tests: 805
   ci: CI on Linux + macOS
+computedesk:
+  url: https://computedesk.dev
+  feeds: 11
+  models: 320
+  unitTests: 58
+  e2eSuites: 4
+trackattack:
+  url: https://trackattack.us
+  circuits: 35
+  states: 22
+  records: 140
+  organizers: 39

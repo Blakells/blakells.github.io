@@ -5,11 +5,18 @@ test.describe('about page', () => {
     await page.goto('/about/');
   });
 
-  test('tells the story and what Blake is looking for', async ({ page }) => {
+  test('tells the cybersecurity/Linux story and target roles without Umbreonics', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
-    await expect(page.locator('main')).toContainText('understanding how a system works');
-    await expect(page.locator('main')).toContainText('and Lantern Hollow');
+    await expect(page.locator('main')).toContainText('CompTIA Security+ certified');
+    await expect(page.locator('main')).toContainText('ComputeDesk');
+    await expect(page.locator('main')).toContainText('Preflight');
+    await expect(page.locator('main')).toContainText('TrackAttack');
     await expect(page.locator('main')).toContainText('remote roles in the US');
+    await expect(page.locator('main')).not.toContainText(/Umbreonics/i);
+  });
+
+  test('links Hack The Box study notes in the lab section', async ({ page }) => {
+    await expect(page.getByRole('link', { name: 'github.com/Blakells/HTB-notes' })).toHaveAttribute('href', 'https://github.com/Blakells/HTB-notes');
   });
 
   test('covers racing and the data logger, without the brake-fade story', async ({ page }) => {
@@ -23,12 +30,8 @@ test.describe('about page', () => {
     await expect(page.locator('main')).not.toContainText(/\$\d|-figure/);
   });
 
-  test('states the server as built and the degree as expected', async ({ page }) => {
-    await expect(page.locator('main')).toContainText('Building a local inference server (4× NVIDIA RTX PRO 6000 Blackwell)');
-    await expect(page.locator('main')).toContainText(
-      "I studied computer science at Francis Marion University and software engineering at Western Governors " +
-        "University, and I'm set to finish a bachelor's degree at Thomas Edison State University (Expected March 2027).",
-    );
-    await expect(page.locator('main')).toContainText("Bachelor's degree, Thomas Edison State University");
+  test('states Security+ certification and expected degree', async ({ page }) => {
+    await expect(page.locator('main')).toContainText('CompTIA Security+ (November 2026)');
+    await expect(page.locator('main')).toContainText('Thomas Edison State University (Expected March 2027)');
   });
 });

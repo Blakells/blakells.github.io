@@ -20,7 +20,7 @@ const contact = [
 ---
 <BaseLayout
   title="Resume · Blake Bailey"
-  description="Blake Bailey's resume: CompTIA Security+, Preflight, Umbreonics, projects and education."
+  description="Blake Bailey's resume: CompTIA Security+, Linux & security hardening, ComputeDesk, Preflight, TrackAttack, and education."
 >
   <article class="container resume">
     <header class="resume__header">
@@ -42,7 +42,7 @@ const contact = [
     </section>
 
     <section aria-labelledby="r-skills">
-      <h2 id="r-skills">Skills</h2>
+      <h2 id="r-skills">Technical Skills</h2>
       <dl class="resume__skills">
         {resume.skills.map((skill) => (
           <div><dt>{skill.group}</dt><dd>{skill.items}</dd></div>
@@ -51,19 +51,19 @@ const contact = [
     </section>
 
     <section aria-labelledby="r-experience">
-      <h2 id="r-experience">Experience</h2>
+      <h2 id="r-experience">Technical Experience &amp; Projects</h2>
       {resume.experience.map((entry) => <ResumeEntry entry={entry} />)}
     </section>
 
     <section aria-labelledby="r-projects">
-      <h2 id="r-projects">Projects &amp; Activities</h2>
+      <h2 id="r-projects">Security Practice &amp; Activities</h2>
       {resume.projectNotes.map((note) => (
         <p class="resume__note">
           <strong>{note.label}:</strong>{' '}
-          {note.text}
+          {note.text}{note.text && note.items.length > 0 ? ' ' : ''}
           {note.items.map((item, i) => (
             <Fragment>
-              <a href={item.href}>{item.label}</a>, {item.note}{i < note.items.length - 1 ? '; ' : '.'}
+              <a href={item.href}>{item.label}</a> ({item.note}){i < note.items.length - 1 ? '; ' : '.'}
             </Fragment>
           ))}
         </p>
@@ -86,7 +86,7 @@ const contact = [
   }
   .resume ul { margin: 0; padding-left: 1.25em; display: grid; gap: var(--space-1); }
   .resume__skills { display: grid; gap: var(--space-2); margin: 0; }
-  .resume__skills div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); }
+  .resume__skills div { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: var(--space-3); }
   .resume__skills dt { color: var(--color-heading); font-weight: 600; }
   .resume__skills dd { margin: 0; }
   @media (max-width: 36rem) {
@@ -95,7 +95,7 @@ const contact = [
 </style>
 
 <style is:global>
-  @page { size: Letter; margin: 0.36in 0.55in; }
+  @page { size: Letter; margin: 0.3in 0.48in; }
   @media print {
     /* System fonts differ between macOS and the Linux build, which moved the page break. */
     /* Doubled selector: the tokens stylesheet sets these on :root and may load after this one. */
@@ -103,22 +103,26 @@ const contact = [
       --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
-    html, body { background: #fff !important; color: #1a1a1a !important; font-size: 8.7pt; line-height: 1.3; font-variant-ligatures: none; }
+    html, body { background: #fff !important; color: #1a1a1a !important; font-size: 8.2pt; line-height: 1.24; font-variant-ligatures: none; }
     .skip-link, .site-header, .site-footer, .resume__download { display: none !important; }
-    .resume { padding: 0 !important; gap: 5pt !important; max-width: none !important; }
-    .resume__header { gap: 2pt !important; }
+    .resume { padding: 0 !important; gap: 4pt !important; max-width: none !important; }
+    .resume__header { gap: 1pt !important; }
     /* Wide enough that the longest skill group label stays on one line. */
     .resume__skills { gap: 1pt !important; }
-    .resume__skills div { grid-template-columns: 12.5rem minmax(0, 1fr) !important; }
-    .resume h1 { font-size: 18pt; line-height: 1.1; color: #111 !important; }
+    .resume__skills div { grid-template-columns: 11.4rem minmax(0, 1fr) !important; gap: 6pt !important; }
+    .resume h1 { font-size: 16pt; line-height: 1.08; color: #111 !important; }
     /* Normal letter-spacing in print: spaced-out capitals come out of the PDF as "S U M M A R Y". */
-    .resume h2 { font-size: 9pt !important; letter-spacing: normal !important; color: #111 !important; border-bottom-color: #999 !important; padding-bottom: 2pt; break-after: avoid; }
+    .resume h2 { font-size: 8.4pt !important; letter-spacing: normal !important; color: #111 !important; border-bottom-color: #999 !important; padding-bottom: 1.5pt; break-after: avoid; }
     .resume h3, .resume dt, .resume strong { color: #111 !important; }
-    .resume p, .resume li, .resume dd, .resume__contact, .entry__dates, .entry__link { color: #222 !important; }
-    .resume__headline { color: #111 !important; }
+    .resume h3 { font-size: 8.5pt !important; }
+    .resume p, .resume li, .resume dd, .resume__contact, .entry__dates, .entry__link, .entry__org { color: #222 !important; }
+    .resume__contact { font-size: 7.5pt !important; }
+    .entry__org { font-size: 8pt !important; color: #333 !important; }
+    .entry__dates, .entry__link { font-size: 7.5pt !important; }
+    .resume__headline { color: #111 !important; font-size: 8.8pt !important; }
     .resume a { color: #111 !important; text-decoration: none; }
-    .resume section { gap: 3pt !important; }
-    .resume ul { gap: 1pt !important; }
-    .entry { gap: 2pt !important; }
+    .resume section { gap: 2.2pt !important; }
+    .resume ul { gap: 0.75pt !important; margin-top: 0.5pt !important; }
+    .entry { gap: 0.5pt !important; }
   }
 </style>

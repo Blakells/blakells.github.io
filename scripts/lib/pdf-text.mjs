@@ -1,8 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-export const RESUME_HEADINGS = ['Blake Bailey', 'Summary', 'Certification & Education', 'Skills', 'Experience', 'Projects'];
-export const RESUME_MAX_PAGES = 3;
+export const RESUME_HEADINGS = [
+  'Blake Bailey',
+  'Summary',
+  'Certification & Education',
+  'Technical Skills',
+  'Technical Experience & Projects',
+  'Security Practice & Activities',
+];
+export const RESUME_MAX_PAGES = 1;
 
 /**
  * The text of a PDF. Runs are joined as written, with a newline where pdf.js marks a line end,

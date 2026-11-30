@@ -6,7 +6,7 @@ export async function GET() {
   const posts = await publishedPosts();
   return rss({
     title: `${site.name}: Writing`,
-    description: 'Posts by Blake Bailey on building AI agents that are safe to run, and on testing them.',
+    description: 'Technical notes by Blake Bailey on security-first automation, browser guardrails, and offline testing.',
     site: site.url,
     items: posts.map((post) => ({
       title: post.data.title,

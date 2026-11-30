@@ -3,20 +3,21 @@ import ArchiveRow from '../../components/ArchiveRow.astro';
 import ChannelLabel from '../../components/ChannelLabel.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { channel, earlierWork, featuredProjects, projectHref } from '../../lib/collections';
+import { channel, earlierWork, experimentProjects, featuredProjects, projectHref } from '../../lib/collections';
 import { fillFacts } from '../../lib/facts';
 
 const projects = await featuredProjects();
+const experiments = await experimentProjects();
 const earlier = await earlierWork();
 ---
 <BaseLayout
   title="Work · Blake Bailey"
-  description="Projects by Blake Bailey: Preflight, an open-source job-application agent; Lantern Hollow and Tidewood Isle, two browser games; and earlier JavaScript projects."
+  description="Featured projects by Blake Bailey: ComputeDesk, Preflight, and TrackAttack, plus browser experiments and earlier 2020 JavaScript projects."
 >
   <div class="container work">
     <header class="work__header">
       <h1>Work</h1>
-      <p class="lede">Three recent projects, then the JavaScript projects I built while learning in 2020.</p>
+      <p class="lede">Production services, security-first automation, and GIS engineering — followed by browser experiments and earlier 2020 learning projects.</p>
     </header>
 
     <section id="featured" class="featured" aria-labelledby="featured-h">
@@ -37,8 +38,29 @@ const earlier = await earlierWork();
       </div>
     </section>
 
+    {experiments.length > 0 && (
+      <section id="experiments" class="section" aria-labelledby="experiments-h">
+        <ChannelLabel channel={channel(projects.length)} name="Browser experiments" />
+        <h2 id="experiments-h">Browser experiments</h2>
+        <ul class="experiments">
+          {experiments.map((item) => (
+            <li class="experiment">
+              <div class="experiment__main">
+                <a class="experiment__title" href={projectHref(item.id)}>{item.data.title}</a>
+                <span class="experiment__summary">{item.data.summary}</span>
+              </div>
+              <div class="experiment__links">
+                <a href={projectHref(item.id)}>Notes<span class="visually-hidden"> for {item.data.title}</span></a>
+                {item.data.play && <a href={item.data.play}>Play {item.data.title}</a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     <section id="earlier" class="section" aria-labelledby="earlier-h">
-      <ChannelLabel channel={channel(projects.length)} name="Earlier work" />
+      <ChannelLabel channel={channel(projects.length + (experiments.length > 0 ? 1 : 0))} name="Earlier work" />
       <h2 id="earlier-h">Earlier work: 2020 learning projects</h2>
       <p>Source code for each one, and live demos for the two that are still hosted.</p>
       <ul class="archive">
@@ -61,6 +83,20 @@ const earlier = await earlierWork();
   .work { display: grid; gap: var(--space-6); padding-block: var(--space-7) 0; }
   .work__header { display: grid; gap: var(--space-3); }
   .featured { display: grid; gap: var(--space-5); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-5); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--space-5); }
+  .experiments {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-4); list-style: none; margin: 0; padding: 0;
+  }
+  .experiment {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-4);
+    background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius);
+    padding: var(--space-4);
+  }
+  .experiment__main { display: grid; gap: var(--space-1); flex: 1 1 16rem; }
+  .experiment__title { font-weight: 600; color: var(--color-heading); text-decoration: none; }
+  .experiment__title:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+  .experiment__summary { font-size: 0.9375rem; color: var(--color-text); }
+  .experiment__links { display: flex; flex-wrap: wrap; gap: var(--space-3); font-family: var(--font-mono); font-size: 0.8125rem; }
   .archive { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--color-border); }
 </style>

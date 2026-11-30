@@ -5,14 +5,19 @@ interface Props {
   entry: ResumeEntry;
 }
 const { entry } = Astro.props;
-const heading = [entry.title, entry.org, entry.place].filter(Boolean).join(' · ');
+const orgPlace = [entry.org, entry.place].filter(Boolean).join(' · ');
 ---
 <div class="entry">
   <div class="entry__head">
-    <h3>{heading}</h3>
+    <h3>{entry.title}</h3>
     {entry.dates && <p class="entry__dates">{entry.dates}</p>}
   </div>
-  {entry.link && <p class="entry__link"><a href={entry.link.href}>{entry.link.label}</a></p>}
+  {(orgPlace || entry.link) && (
+    <div class="entry__sub">
+      {orgPlace && <p class="entry__org">{orgPlace}</p>}
+      {entry.link && <p class="entry__link"><a href={entry.link.href}>{entry.link.label}</a></p>}
+    </div>
+  )}
   {entry.bullets.length > 0 && (
     <ul>
       {entry.bullets.map((bullet) => <li>{bullet}</li>)}
@@ -21,9 +26,13 @@ const heading = [entry.title, entry.org, entry.place].filter(Boolean).join(' · 
 </div>
 
 <style>
-  .entry { display: grid; gap: var(--space-2); break-inside: avoid; }
-  .entry__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); align-items: baseline; }
+  .entry { display: grid; gap: var(--space-1); break-inside: avoid; }
+  .entry__head, .entry__sub {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: var(--space-1) var(--space-4); align-items: baseline;
+  }
   .entry h3 { font-size: var(--step-0); }
+  .entry__org { font-size: 0.9375rem; color: var(--color-text); }
   .entry__dates, .entry__link { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-muted); }
-  .entry ul { margin: 0; padding-left: 1.25em; display: grid; gap: var(--space-1); }
+  .entry ul { margin: var(--space-1) 0 0; padding-left: 1.25em; display: grid; gap: var(--space-1); }
 </style>

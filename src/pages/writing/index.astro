@@ -5,11 +5,11 @@ import { postHref, publishedPosts } from '../../lib/collections';
 
 const posts = await publishedPosts();
 ---
-<BaseLayout title="Writing · Blake Bailey" description="Posts by Blake Bailey on building AI agents that are safe to run, and on testing them.">
+<BaseLayout title="Writing · Blake Bailey" description="Technical notes by Blake Bailey on security-first automation, browser guardrails, and offline testing.">
   <div class="container writing">
     <header class="writing__header">
       <h1>Writing</h1>
-      <p class="lede">Notes on building AI agents that are safe to run, and on testing them. Follow along with the <a href="/rss.xml">RSS feed</a>.</p>
+      <p class="lede">Technical notes on security-first automation, browser guardrails, and offline testing. Follow along with the <a href="/rss.xml">RSS feed</a>.</p>
     </header>
     {posts.length > 0 ? (
       <ul class="posts">

@@ -23,10 +23,11 @@ describe('SiteHeader', () => {
 });
 
 describe('SiteFooter', () => {
-  it('shows the domain email, GitHub and RSS', async () => {
+  it('shows the domain email, GitHub, LinkedIn, and RSS', async () => {
     const html = await container.renderToString(SiteFooter);
     expect(html).toContain('href="mailto:blake@blakells.dev"');
     expect(html).toContain('href="https://github.com/Blakells"');
+    expect(html).toContain('href="https://www.linkedin.com/in/blakells/"');
     expect(html).toContain('href="/rss.xml"');
   });
 });

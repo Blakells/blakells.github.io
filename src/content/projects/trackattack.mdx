@@ -1,0 +1,67 @@
+---
+title: TrackAttack
+label: GIS & data platform
+summary: A US motorcycle road-course platform built on a 1,221-LOC OpenStreetMap GIS pipeline, 35 verified circuit maps, 140 lap records, and a polite 39-organizer schedule sync.
+description: "TrackAttack, a US motorcycle road-course platform built with Next.js 15, TypeScript, Leaflet, and an OpenStreetMap Overpass GIS pipeline: 35 circuits across 22 states, 140 verified lap records, and hardened read-only public APIs."
+order: 3
+year: 2026
+tier: featured
+tags: [Next.js 15, TypeScript, OpenStreetMap GIS, Leaflet]
+live: https://trackattack.us
+stat: "{trackattackCircuits} circuits ({trackattackStates} states) · {trackattackRecords} lap records · 0.81% median map accuracy"
+---
+import HonestNote from '../../components/HonestNote.astro';
+import LayerTable from '../../components/LayerTable.astro';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+
+## The problem
+
+US motorcycle track-day riders and club racers have to cross-reference dozens of regional organizer sites,
+scattered PDFs, and mixed car-and-bike aggregators just to plan a season or benchmark lap times. TrackAttack
+consolidates 35 US road courses across 22 states into one motorcycle-only platform: accurate SVG circuit maps
+with corner notes, 140 verified 4-class lap records, an interactive Leaflet trip planner, and paddock setup
+tools.
+
+## OpenStreetMap GIS and graph-theory SVG pipeline
+
+Rather than hand-tracing circuits or relying on unverified images, TrackAttack generates all 35 circuit maps
+from OpenStreetMap (`ODbL`) data through a 1,221-LOC TypeScript pipeline (`scripts/fetch-osm-track-maps.ts`)
+covering 231 stitched OSM ways.
+
+<PipelineDiagram stages={[
+  { name: 'query', line: 'Queries Overpass API across 3 mirrors with batching, retry/backoff, and local disk caching.' },
+  { name: 'filter', line: 'Strips pit lanes, kart tracks, and dirt segments before splitting ways at shared junctions.' },
+  { name: 'graph', line: 'Prunes degree-1 spurs, contracts degree-2 vertices, and runs bounded DFS simple-cycle enumeration against official circuit length.' },
+  { name: 'project', line: 'Projects north-up aspect-preserved coordinates and normalizes CW/CCW winding via signed area.' },
+  { name: 'simplify', line: 'Anchors Start/Finish, simplifies closed loops via symmetric Douglas-Peucker, and snaps 217 corner markers using 400-sample curvature profiles.' },
+  { name: 'verify', line: 'Achieves 0.81% median length accuracy across all 35 circuits and generates an HTML QA contact sheet.' },
+]} />
+
+## Schedule sync, API hardening, and domain tooling
+
+The web application is built with Next.js 15, React 19, TypeScript, Tailwind CSS, and Leaflet. Public API
+routes and external data ingestion are strictly separated so unauthenticated web traffic cannot trigger
+outbound requests or server-side filesystem writes.
+
+<LayerTable caption="TrackAttack engineering and hardening layers" layers={[
+  { layer: 'Polite schedule sync', where: 'src/lib/sync.ts', prevents: 'Scraper abuse and duplicate schedules: concurrent worker pool across 39 organizers parsing RFC 5545 iCal (VEVENT unfolding + exclusive DTEND) and schema.org JSON-LD (@graph), respecting HTTP 401/403/429 and anti-bot gates without bypass.' },
+  { layer: 'Hardened read-only API', where: 'src/app/api/', prevents: 'Unauthenticated SSRF or write mutations: public web endpoints stay read-only while scheduled sync jobs run out-of-band via CLI and GitHub Actions.' },
+  { layer: 'Offline US geocoder', where: 'src/lib/geo.ts', prevents: 'Third-party API key dependency: zero-key geocoding across 53 US metro centroids plus 3-digit and 1-digit ZIP fallbacks, driving trailer-adjusted Haversine ETA estimates.' },
+  { layer: 'Lap & gearing math', where: 'src/lib/laptime.ts', prevents: 'Inconsistent pace comparisons: canonical M:SS.mmm parsing, 5-tier class-record pace classification across 140 verified records (300/400, Twins, 600 Supersport, 1000 Superbike), and 6-speed gearing/RPM calculators.' },
+  { layer: 'Calendar export', where: 'src/app/api/events/[id]/ics/route.ts', prevents: 'Manual schedule entry: generates standards-compliant RFC 5545 .ics calendar files per event.' },
+]} />
+
+## Verified datasets
+
+- **35 US road courses** across 22 states and 7 regions, spanning 72 configurations and 217 corner notes.
+- **140 verified 4-class lap records** (official records, club archives, Speedhive results, and documented
+  benchmarks) paired with 70 onboard reference videos.
+- **39 US track-day, club-racing, and school organizers** normalized into canonical circuit slugs with
+  deterministic seed-plus-live overlay deduplication.
+
+<HonestNote>
+
+- The source repository is private. This case study documents the GIS pipeline, sync architecture, and security boundaries directly.
+- Production deployment is configured for [trackattack.us](https://trackattack.us) with read-only public routes and scheduled out-of-band schedule sync.
+
+</HonestNote>

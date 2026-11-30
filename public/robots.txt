@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blakells.dev/sitemap-index.xml

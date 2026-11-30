@@ -29,12 +29,14 @@ describe('site facts', () => {
     expect(site).not.toHaveProperty('phone');
   });
 
-  it('states the inference server as in progress and the degree as expected', () => {
-    expect(site.inferenceServer).toBe('Building a local inference server (4× NVIDIA RTX PRO 6000 Blackwell)');
+  it('lists Security+ certification and expected degree', () => {
+    expect(site.cert).toEqual({ name: 'CompTIA Security+', earned: 'November 2026' });
     expect(site.degree.status).toBe('Expected March 2027');
   });
 
-  it('has a positive Preflight test count', () => {
+  it('has positive verified project counts', () => {
     expect(site.preflight.tests).toBeGreaterThan(0);
+    expect(site.computedesk.feeds).toBe(11);
+    expect(site.trackattack.circuits).toBe(35);
   });
 });

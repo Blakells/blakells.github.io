@@ -7,21 +7,26 @@ import PostRow from '../components/PostRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import TraceBand from '../components/TraceBand.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { channel, earlierWork, featuredProjects, postHref, projectHref, publishedPosts } from '../lib/collections';
+import { channel, experimentProjects, featuredProjects, postHref, projectHref, publishedPosts } from '../lib/collections';
 import { fillFacts } from '../lib/facts';
 import { site } from '../lib/site';
 
 const projects = await featuredProjects();
-const earlier = await earlierWork();
+const experiments = await experimentProjects();
 const posts = (await publishedPosts()).slice(0, 2);
 
 // The featured cards are CH·01-03; the sections after them continue the count.
-const sectionNames = ['Earlier work', 'About', ...(posts.length > 0 ? ['Writing'] : []), 'Contact'];
+const sectionNames = [
+  ...(experiments.length > 0 ? ['Browser experiments'] : []),
+  'About',
+  ...(posts.length > 0 ? ['Writing'] : []),
+  'Contact',
+];
 const ch: Record<string, string> = Object.fromEntries(sectionNames.map((name, i) => [name, channel(projects.length + i)]));
 ---
 <BaseLayout
   title={`${site.name} · ${site.role}`}
-  description="Blake Bailey builds AI agents and automation, and the tests that prove they are safe to run. Open to remote roles in the US, and on-site or hybrid near Florence."
+  description="Blake Bailey: CompTIA Security+ certified, Linux-first cybersecurity and security-first automation portfolio. Open to remote US and Florence, SC hybrid roles across any shift."
 >
   <section class="hero" aria-labelledby="hero-name">
     <div class="container hero__inner">
@@ -30,7 +35,8 @@ const ch: Record<string, string> = Object.fromEntries(sectionNames.map((name, i)
       <p class="hero__role">{site.role}</p>
       <p class="lede">{site.tagline}</p>
       <div class="hero__actions">
-        <Button href={projectHref('preflight')}>View Preflight</Button>
+        <Button href="/resume/">Resume</Button>
+        <Button href="/work/" variant="secondary">View work</Button>
         <Button href="/contact/" variant="secondary">Get in touch</Button>
       </div>
     </div>
@@ -54,29 +60,43 @@ const ch: Record<string, string> = Object.fromEntries(sectionNames.map((name, i)
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="earlier-h">
-    <ChannelLabel channel={ch['Earlier work']} name="Earlier work" />
-    <h2 id="earlier-h">Earlier work</h2>
-    <p>Learning projects from 2020: Node.js APIs, real-time chat, React front ends and a full-stack store.</p>
-    <ul id="earlier-strip" class="strip">
-      {earlier.map((item) => <li>{item.data.title}</li>)}
-    </ul>
-    <p><a href="/work/#earlier">All earlier work</a></p>
-  </section>
+  {experiments.length > 0 && (
+    <section id="experiments" class="section container" aria-labelledby="experiments-h">
+      <ChannelLabel channel={ch['Browser experiments']} name="Browser experiments" />
+      <h2 id="experiments-h">Browser experiments</h2>
+      <ul class="experiments">
+        {experiments.map((item) => (
+          <li class="experiment">
+            <div class="experiment__main">
+              <a class="experiment__title" href={projectHref(item.id)}>{item.data.title}</a>
+              <span class="experiment__summary">{item.data.summary}</span>
+            </div>
+            <div class="experiment__links">
+              <a href={projectHref(item.id)}>Notes<span class="visually-hidden"> for {item.data.title}</span></a>
+              {item.data.play && <a href={item.data.play}>Play {item.data.title}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/work/">All projects and earlier work</a></p>
+    </section>
+  )}
 
   <section class="section container" aria-labelledby="about-h">
     <ChannelLabel channel={ch['About']} name="About" />
     <h2 id="about-h">About</h2>
     <div class="about">
       <p class="lede">
-        I build AI agents and the automation around them, and I like knowing exactly how a system works before
-        I trust it. Away from the keyboard I race motorcycles and coach riders.
+        CompTIA Security+ certified and Linux-first. I like knowing how a system actually works under the hood —
+        from network boundaries and credential isolation to offline tests that prove a guardrail holds. Away from
+        the keyboard I race motorcycles and analyze race telemetry.
       </p>
       <FactList
         items={[
-          { label: 'Based in', value: site.location },
-          { label: 'Work', value: site.work },
-          { label: 'Hardware', value: site.inferenceServer },
+          { label: 'Certification', value: `${site.cert.name} (${site.cert.earned})` },
+          { label: 'Based in', value: `${site.location} · ${site.citizenship}` },
+          { label: 'Availability', value: site.work },
+          { label: 'Education', value: `${site.degree.name}, ${site.degree.school} (${site.degree.status})` },
         ]}
       />
     </div>
@@ -113,12 +133,21 @@ const ch: Record<string, string> = Object.fromEntries(sectionNames.map((name, i)
     text-transform: uppercase; color: var(--color-accent);
   }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-5); }
-  .strip { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
-  .strip li {
-    font-family: var(--font-mono); font-size: 0.8125rem; color: var(--color-heading);
-    border: 1px solid var(--color-border); border-radius: 999px; padding: 0.15em 0.75em;
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: var(--space-5); }
+  .experiments {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: var(--space-4); list-style: none; margin: 0; padding: 0;
   }
+  .experiment {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-4);
+    background: var(--color-panel); border: 1px solid var(--color-border); border-radius: var(--radius);
+    padding: var(--space-4);
+  }
+  .experiment__main { display: grid; gap: var(--space-1); flex: 1 1 16rem; }
+  .experiment__title { font-weight: 600; color: var(--color-heading); text-decoration: none; }
+  .experiment__title:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+  .experiment__summary { font-size: 0.9375rem; color: var(--color-text); }
+  .experiment__links { display: flex; flex-wrap: wrap; gap: var(--space-3); font-family: var(--font-mono); font-size: 0.8125rem; }
   .about { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; }
   .posts { list-style: none; margin: 0; padding: 0; }
 </style>

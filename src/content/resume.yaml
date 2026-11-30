@@ -1,69 +1,76 @@
-# Blake's resume, re-authored for the site and the PDF. {tokens} come from src/data/site.yaml.
-headline: CompTIA Security+ · Entry-level IT support and security · Python automation
-availability: Open to remote roles, and on-site or hybrid near Florence
+# Blake's resume, authored once for the web page, PDF, and plain-text export. {tokens} come from src/data/site.yaml.
+headline: CompTIA Security+ · Cybersecurity, Linux & Security-First Automation
+availability: Remote (US) or Florence, SC hybrid · Open to any shift / 24×7
 summary: >-
-  CompTIA Security+ certified (November 2026), with a bachelor's degree due March 2027, seeking an
-  entry-level IT support or security analyst role. Built and published Preflight, an open-source Python
-  automation agent with {preflightTests} tests and least-privilege controls, and founded Umbreonics LLC,
-  which is building a private AI platform on its own GPU hardware.
+  {certName} certified ({certEarned}), finishing a {degreeName} ({degreeStatus}), targeting entry-level SOC
+  (Tier 1), MSSP/MDR, NOC, Linux/Cloud Support, Technical Support Engineering, or Security Automation roles.
+  Linux-first engineer who builds, hardens, and tests production services and automation with strict access
+  controls, zero open inbound ports, and automated CI verification.
 education:
-  - title: CompTIA Security+
-    dates: November 2026
-  - title: B.A. in Liberal Studies
-    org: Thomas Edison State University
+  - title: "{certName}"
+    dates: "{certEarned}"
+  - title: "{degreeName}"
+    org: "{degreeSchool}"
     dates: "{degreeStatus}"
     bullets:
-      - Earlier coursework in computer science (Francis Marion University) and software engineering (Western Governors University)
+      - Prior coursework in computer science (Francis Marion University) and software engineering (Western Governors University).
 skills:
-  - group: Security
-    items: Least privilege, access control, credential management, threat and incident response basics
-  - group: Systems & networking
-    items: Linux, macOS, home networking, PC and workstation hardware builds
-  - group: Scripting & automation
-    items: Python, JavaScript, Git, GitHub Actions, pytest, Playwright, LLM APIs, Claude Code and MCP
-  - group: Troubleshooting & data
-    items: Root-cause diagnostics, CAN bus reverse engineering, telemetry analysis, technical documentation
+  - group: Security & Hardening
+    items: Least privilege, access control, OS credential isolation, HMAC auth, SSRF egress guard, rate limiting, CSP headers
+  - group: Linux & Infrastructure
+    items: Linux administration, Docker, Cloudflare Tunnel (zero inbound ports), TCP/IP, DNS, HTTP/HTTPS, SSH, home lab
+  - group: Scripting & Automation
+    items: Python, Bash, TypeScript, JavaScript, SQL (SQLite WAL), Git, GitHub Actions CI, pytest, Playwright, REST/SSE
+  - group: Diagnostics & Triage
+    items: Root-cause analysis, structured logging, CAN-bus reverse engineering, telemetry analysis, offline test harnesses
 experience:
-  - title: Lead Developer and Maintainer
-    org: Preflight, open-source AI job-application agent
+  - title: Creator & Operator
+    org: ComputeDesk — Live AI Infrastructure Terminal
+    dates: 2026 – Present
+    link: { label: computedesk.dev, href: "https://computedesk.dev" }
+    bullets:
+      - Built and operate a production terminal (Python stdlib, SQLite WAL, SSE, native ES modules) ingesting {computedeskFeeds} live feeds (243k+ ticks) and cataloging {computedeskModels} Hugging Face models.
+      - Hardened deployment via Docker and Cloudflare Tunnel with zero open inbound ports, timing-safe HMAC auth, 4-bucket per-IP rate limiting, strict CSP headers, and a DNS-resolved SSRF egress guard.
+      - Verified pipelines and UI with {computedeskUnitTests} offline unit tests (HTML scraper fixtures) and {computedeskE2eSuites} Playwright E2E suites in GitHub Actions CI.
+  - title: Lead Developer & Maintainer
+    org: Preflight — Open-Source Python Automation Pipeline
     dates: 2026 – Present
     link: { label: github.com/Blakells/preflight, href: "https://github.com/Blakells/preflight" }
     bullets:
-      - Built and published a Python pipeline that finds job postings, scores them with an LLM, tailors a resume and cover letter, and hands each application to a browser agent that fills in the employer's form.
-      - "Enforced dry runs in the browser instead of trusting the prompt: a guard script in every page and frame blocks the final submit, and a hook refuses JavaScript the agent writes itself."
-      - "Ran the agent with least privilege: an explicit tool allow-list, LLM API keys removed from its environment, and a unique generated password per site kept in the OS credential store."
-      - "Verified by {preflightTests} offline tests, including the guard exercised in headless Chromium, with {preflightCi}."
-      - Directed AI coding agents with a test-first workflow and independent AI code review. Began from the open-source ApplyPilot 0.3.0 by Pickle-Pixel; most of the current code is new, with provenance documented per file.
-  - title: Founder
-    org: Umbreonics LLC, private AI for small businesses
-    place: Florence, SC
-    dates: October 2026 – Present
-    link: { label: umbreonics.com, href: "https://umbreonics.com" }
+      - Architected least-privilege execution boundaries with explicit tool allow-lists, stripped provider API keys, and unique per-site passwords isolated in the OS credential store.
+      - Enforced browser-level dry-run guardrails across pages and frames to block final submits, backed by a pre-tool hook refusing arbitrary runtime JavaScript and an independent CDP auditor.
+      - Built {preflightTests} offline tests exercising the guard in headless Chromium ({preflightCi}); evolved from ApplyPilot 0.3.0 by Pickle-Pixel with per-file provenance.
+  - title: Creator & Engineer
+    org: TrackAttack — US Road-Course GIS & Schedule Platform
+    dates: 2026 – Present
+    link: { label: trackattack.us, href: "https://trackattack.us" }
     bullets:
-      - Formed a South Carolina LLC to give small businesses private AI on hardware the company owns, so client data stays off third-party clouds. Going live January 2027.
-      - "Designing and building the platform: a Threadripper PRO workstation with four NVIDIA RTX PRO 6000 Blackwell GPUs (384 GB of GPU memory) and custom liquid cooling."
-      - "Shipped umbreonics.com with AI coding agents: an Astro site gated by unit and end-to-end tests, HTML and link checks, Lighthouse budgets and CI deploys."
+      - Engineered a 1,221-LOC TypeScript OpenStreetMap Overpass GIS and graph-theory pipeline stitching 231 OSM ways into {trackattackCircuits} US circuit SVGs ({trackattackStates} states, 0.81% median accuracy) and {trackattackRecords} 4-class lap records.
+      - Built a polite {trackattackOrganizers}-organizer iCal/JSON-LD sync engine (respecting HTTP 401/403/429 gates) separated from a hardened read-only Next.js 15 + TypeScript + Leaflet public API.
   - title: Independent Investor
-    org: Self-employed
+    org: Self-Employed
     place: Florence, SC
     dates: 2017 – Present
     bullets:
-      - Managed a personal investment portfolio full time for nearly 10 years, covering living expenses from returns.
+      - Managed a personal portfolio full time for nearly 10 years, handling risk analysis, position tracking, and execution across market cycles.
 projectNotes:
-  - label: Race telemetry
-    text: analyzed AiM race data with custom math channels and root-caused two faults (clutch switch, speed data).
   - label: Security practice
-    text: hands-on security labs and CTF challenges; set up and maintain the home network and devices.
-  - label: Also shipped, with the same workflow
+    text: Linux and security lab study notes at
+    items:
+      - label: github.com/Blakells/HTB-notes
+        href: "https://github.com/Blakells/HTB-notes"
+        note: Hack The Box Academy alongside home network and Docker lab upkeep
+  - label: Race telemetry & diagnostics
+    text: analyzed AiM Solo 2 DL race data with custom math channels and CAN-bus inspection, root-causing two hardware faults (clutch switch and speed signal).
+  - label: Activities & portfolio
+    text: WERA/ASRA road racer (2026) and volunteer coach; also maintain
     items:
       - label: blakells.dev
         href: "https://blakells.dev"
-        note: a tested, CI-deployed portfolio site
-      - label: Tidewood Isle
-        href: "https://blakells.dev/tidewood-isle/"
-        note: a 3D browser game on Three.js
+        note: CI-tested Astro site
       - label: Lantern Hollow
         href: "https://blakells.dev/lantern-hollow/"
-        note: a browser game in plain JavaScript
-  - label: Activities
-    text: motorcycle road racer, WERA and ASRA (2026 season); volunteer riding coach.
+        note: Canvas 2D
+      - label: Tidewood Isle
+        href: "https://blakells.dev/tidewood-isle/"
+        note: Three.js

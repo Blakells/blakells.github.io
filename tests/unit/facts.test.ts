@@ -5,8 +5,10 @@ import { site } from '../../src/lib/site';
 describe('fillFacts', () => {
   it('replaces known tokens with the facts from site.yaml', () => {
     expect(fillFacts('{preflightTests} tests · {preflightCi}')).toBe(`${site.preflight.tests} tests · ${site.preflight.ci}`);
-    expect(fillFacts('{inferenceServer}')).toBe(site.inferenceServer);
+    expect(fillFacts('{certName} ({certEarned})')).toBe(`${site.cert.name} (${site.cert.earned})`);
     expect(fillFacts('{degreeStatus}')).toBe(site.degree.status);
+    expect(fillFacts('{computedeskFeeds} live feeds')).toBe(`${site.computedesk.feeds} live feeds`);
+    expect(fillFacts('{trackattackCircuits} circuits')).toBe(`${site.trackattack.circuits} circuits`);
   });
 
   it('leaves text without tokens alone', () => {

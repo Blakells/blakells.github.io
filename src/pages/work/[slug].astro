@@ -3,10 +3,10 @@ import { render } from 'astro:content';
 import ChannelLabel from '../../components/ChannelLabel.astro';
 import FactList from '../../components/FactList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { channel, featuredProjects, type Project } from '../../lib/collections';
+import { allProjects, channel, type Project } from '../../lib/collections';
 
 export async function getStaticPaths() {
-  const projects = await featuredProjects();
+  const projects = await allProjects();
   return projects.map((project, index) => ({ params: { slug: project.id }, props: { project, index } }));
 }
 
@@ -21,7 +21,10 @@ const { Content } = await render(project);
 const meta = [
   { label: 'Year', value: String(data.year) },
   { label: 'Built with', value: data.tags.join(', ') },
-  { label: 'Source', value: data.repo.replace('https://', ''), href: data.repo },
+  ...(data.live ? [{ label: 'Live', value: new URL(data.live).host, href: data.live }] : []),
+  ...(data.repo
+    ? [{ label: 'Source', value: data.repo.replace('https://', ''), href: data.repo }]
+    : [{ label: 'Source', value: 'Private repository (architecture case study)' }]),
   ...(data.play ? [{ label: 'Play', value: `blakells.dev${data.play}`, href: data.play }] : []),
 ];
 ---
