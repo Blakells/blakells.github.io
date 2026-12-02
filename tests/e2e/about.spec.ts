@@ -15,8 +15,10 @@ test.describe('about page', () => {
     await expect(page.locator('main')).not.toContainText(/Umbreonics/i);
   });
 
-  test('links Hack The Box study notes in the lab section', async ({ page }) => {
-    await expect(page.getByRole('link', { name: 'github.com/Blakells/HTB-notes' })).toHaveAttribute('href', 'https://github.com/Blakells/HTB-notes');
+  test('describes the Proxmox, OPNsense, Active Directory, and Wazuh home lab', async ({ page }) => {
+    await expect(page.locator('main')).toContainText('Proxmox VE');
+    await expect(page.locator('main')).toContainText('Wazuh SIEM');
+    await expect(page.locator('main')).not.toContainText('HTB-notes');
   });
 
   test('covers racing and the data logger, without the brake-fade story', async ({ page }) => {

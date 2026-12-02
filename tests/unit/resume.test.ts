@@ -9,11 +9,11 @@ describe('resume content', () => {
     expect(all).not.toMatch(/\{[a-zA-Z0-9]+\}/);
   });
 
-  it('lists ComputeDesk, Preflight, TrackAttack, and Independent Investor with clean links', () => {
+  it('lists Home Security Lab, ComputeDesk, Preflight, and Independent Investor with clean links', () => {
     expect(resume.experience.map((e) => e.link?.href ?? e.org)).toEqual([
+      'Home Security & Infrastructure Lab — Proxmox VE · OPNsense · Active Directory · Wazuh SIEM',
       'https://computedesk.dev',
       'https://github.com/Blakells/preflight',
-      'https://trackattack.us',
       'Self-Employed',
     ]);
     // Never link private GitHub repositories for ComputeDesk or TrackAttack.
@@ -45,8 +45,9 @@ describe('resume content', () => {
     expect(all.toLowerCase()).not.toContain('brake fade');
   });
 
-  it('links HTB-notes, the portfolio site, and both browser experiments', () => {
+  it('links TrackAttack and the portfolio site without private study repos', () => {
     const linked = resume.projectNotes.flatMap((note) => note.items.map((item) => item.label));
-    expect(linked).toEqual(['github.com/Blakells/HTB-notes', 'blakells.dev', 'Lantern Hollow', 'Tidewood Isle']);
+    expect(linked).toEqual(['trackattack.us', 'blakells.dev']);
+    expect(all).not.toContain('HTB-notes');
   });
 });

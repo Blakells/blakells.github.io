@@ -1,11 +1,11 @@
 # Blake's resume, authored once for the web page, PDF, and plain-text export. {tokens} come from src/data/site.yaml.
-headline: CompTIA Security+ · Cybersecurity, Linux & Security-First Automation
+headline: CompTIA Security+ · Entry-Level Cybersecurity, SOC & Linux/IT Support
 availability: Remote (US) or Florence, SC hybrid · Open to any shift / 24×7
 summary: >-
-  {certName} certified ({certEarned}), finishing a {degreeName} ({degreeStatus}), targeting entry-level SOC
-  (Tier 1), MSSP/MDR, NOC, Linux/Cloud Support, Technical Support Engineering, or Security Automation roles.
-  Linux-first engineer who builds, hardens, and tests production services and automation with strict access
-  controls, zero open inbound ports, and automated CI verification.
+  {certName} certified ({certEarned}), finishing a {degreeName} ({degreeStatus}), targeting entry-level SOC Analyst
+  (Tier 1), MSSP/MDR, IAM, NOC, Help Desk, or Linux/Technical Support roles. Hands-on builder operating a Linux-based
+  Proxmox security home lab (OPNsense, Active Directory, Wazuh SIEM) alongside hardened web services and automated
+  tests; ready for nights, weekends, and 24×7 rotations.
 education:
   - title: "{certName}"
     dates: "{certEarned}"
@@ -15,62 +15,51 @@ education:
     bullets:
       - Prior coursework in computer science (Francis Marion University) and software engineering (Western Governors University).
 skills:
-  - group: Security & Hardening
-    items: Least privilege, access control, OS credential isolation, HMAC auth, SSRF egress guard, rate limiting, CSP headers
-  - group: Linux & Infrastructure
-    items: Linux administration, Docker, Cloudflare Tunnel (zero inbound ports), TCP/IP, DNS, HTTP/HTTPS, SSH, home lab
-  - group: Scripting & Automation
-    items: Python, Bash, TypeScript, JavaScript, SQL (SQLite WAL), Git, GitHub Actions CI, pytest, Playwright, REST/SSE
-  - group: Diagnostics & Triage
-    items: Root-cause analysis, structured logging, CAN-bus reverse engineering, telemetry analysis, offline test harnesses
+  - group: Security & SOC
+    items: SIEM monitoring & alert triage (Wazuh), log analysis, phishing & access-control concepts, least privilege, incident documentation
+  - group: Systems & Identity
+    items: Linux administration (Ubuntu, Proxmox VE, systemd, SSH), Windows Server, Active Directory (users, groups, GPO), Event Logs, Docker
+  - group: Networking & Web
+    items: TCP/IP, DNS, DHCP, HTTP/HTTPS, TLS, VLANs & firewall rules (OPNsense), Cloudflare Tunnel (zero open inbound ports), troubleshooting
+  - group: Tools & Automation
+    items: Bash, Python, Git, GitHub Actions CI, SQL basics, Playwright/pytest automated testing, root-cause diagnostics
 experience:
+  - title: Lab Builder & Operator
+    org: Home Security & Infrastructure Lab — Proxmox VE · OPNsense · Active Directory · Wazuh SIEM
+    dates: 2026 – Present
+    bullets:
+      - Deployed a dedicated bare-metal Proxmox VE Linux virtualization host running segmented Linux and Windows VMs behind an OPNsense firewall with explicit allow/deny rules and SSH key hardening.
+      - Built a Windows Server Active Directory domain and joined client workstation to practice user/group provisioning, password resets, account lockouts, Group Policy, and Windows Event Log review.
+      - Configured Wazuh SIEM with Linux and Windows/Sysmon agents to centralize logs, simulate brute-force and suspicious login activity, and document alert triage and remediation steps.
   - title: Creator & Operator
-    org: ComputeDesk — Live AI Infrastructure Terminal
+    org: ComputeDesk — Live AI Infrastructure Web App
     dates: 2026 – Present
     link: { label: computedesk.dev, href: "https://computedesk.dev" }
     bullets:
-      - Built and operate a production terminal (Python stdlib, SQLite WAL, SSE, native ES modules) ingesting {computedeskFeeds} live feeds (243k+ ticks) and cataloging {computedeskModels} Hugging Face models.
-      - Hardened deployment via Docker and Cloudflare Tunnel with zero open inbound ports, timing-safe HMAC auth, 4-bucket per-IP rate limiting, strict CSP headers, and a DNS-resolved SSRF egress guard.
-      - Verified pipelines and UI with {computedeskUnitTests} offline unit tests (HTML scraper fixtures) and {computedeskE2eSuites} Playwright E2E suites in GitHub Actions CI.
-  - title: Lead Developer & Maintainer
-    org: Preflight — Open-Source Python Automation Pipeline
+      - Built and operate a live web dashboard ingesting {computedeskFeeds} real-time feeds and cataloging {computedeskModels} models, deployed via Docker on Linux.
+      - Hardened public access behind Cloudflare Tunnel with zero open inbound ports, signed request auth, per-IP rate limiting, and security headers, verified with {computedeskUnitTests} unit tests and {computedeskE2eSuites} end-to-end suites in GitHub Actions CI.
+  - title: Maintainer
+    org: Preflight — Open-Source Automation Pipeline
     dates: 2026 – Present
     link: { label: github.com/Blakells/preflight, href: "https://github.com/Blakells/preflight" }
     bullets:
-      - Architected least-privilege execution boundaries with explicit tool allow-lists, stripped provider API keys, and unique per-site passwords isolated in the OS credential store.
-      - Enforced browser-level dry-run guardrails across pages and frames to block final submits, backed by a pre-tool hook refusing arbitrary runtime JavaScript and an independent CDP auditor.
-      - Built {preflightTests} offline tests exercising the guard in headless Chromium ({preflightCi}); evolved from ApplyPilot 0.3.0 by Pickle-Pixel with per-file provenance.
-  - title: Creator & Engineer
-    org: TrackAttack — US Road-Course GIS & Schedule Platform
-    dates: 2026 – Present
-    link: { label: trackattack.us, href: "https://trackattack.us" }
-    bullets:
-      - Engineered a 1,221-LOC TypeScript OpenStreetMap Overpass GIS and graph-theory pipeline stitching 231 OSM ways into {trackattackCircuits} US circuit SVGs ({trackattackStates} states, 0.81% median accuracy) and {trackattackRecords} 4-class lap records.
-      - Built a polite {trackattackOrganizers}-organizer iCal/JSON-LD sync engine (respecting HTTP 401/403/429 gates) separated from a hardened read-only Next.js 15 + TypeScript + Leaflet public API.
+      - Implemented least-privilege tool allow-lists, OS credential-store isolation for per-site logins, and browser-level dry-run guardrails preventing unintended form submissions.
+      - Verified guardrails via {preflightTests} headless Chromium tests ({preflightCi}); evolved from ApplyPilot 0.3.0 by Pickle-Pixel with per-file provenance.
   - title: Independent Investor
     org: Self-Employed
     place: Florence, SC
     dates: 2017 – Present
     bullets:
-      - Managed a personal portfolio full time for nearly 10 years, handling risk analysis, position tracking, and execution across market cycles.
+      - Managed a personal investment portfolio full time across multiple market cycles, handling risk analysis, research, position tracking, and disciplined execution.
 projectNotes:
-  - label: Security practice
-    text: Linux and security lab study notes at
+  - label: Diagnostics & troubleshooting
+    text: analyzed AiM Solo 2 DL race telemetry with custom math channels and CAN-bus inspection, root-causing two hardware faults (clutch switch and speed signal).
+  - label: Coaching & portfolio
+    text: WERA/ASRA road racer (2026) and volunteer rider coach; also built and maintain
     items:
-      - label: github.com/Blakells/HTB-notes
-        href: "https://github.com/Blakells/HTB-notes"
-        note: Hack The Box Academy alongside home network and Docker lab upkeep
-  - label: Race telemetry & diagnostics
-    text: analyzed AiM Solo 2 DL race data with custom math channels and CAN-bus inspection, root-causing two hardware faults (clutch switch and speed signal).
-  - label: Activities & portfolio
-    text: WERA/ASRA road racer (2026) and volunteer coach; also maintain
-    items:
+      - label: trackattack.us
+        href: "https://trackattack.us"
+        note: 35-circuit US track schedule platform
       - label: blakells.dev
         href: "https://blakells.dev"
-        note: CI-tested Astro site
-      - label: Lantern Hollow
-        href: "https://blakells.dev/lantern-hollow/"
-        note: Canvas 2D
-      - label: Tidewood Isle
-        href: "https://blakells.dev/tidewood-isle/"
-        note: Three.js
+        note: CI-tested portfolio site

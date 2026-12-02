@@ -18,8 +18,9 @@ test.describe('resume page', () => {
     await expect(page.locator('main')).toContainText('linkedin.com/in/blakells');
     await expect(page.locator('main')).toContainText('US citizen');
     await expect(page.locator('main')).toContainText('CompTIA Security+');
+    await expect(page.locator('main')).toContainText('Home Security & Infrastructure Lab');
     await expect(page.locator('main')).toContainText('ComputeDesk');
-    await expect(page.locator('main')).toContainText('TrackAttack');
+    await expect(page.locator('main')).toContainText('trackattack.us');
     await expect(page.locator('main')).not.toContainText(/Umbreonics/i);
     // Role titles in h3 should not be middot-joined with orgs.
     const h3Texts = await page.locator('.entry h3').allInnerTexts();
